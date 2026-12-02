@@ -29,12 +29,14 @@ self.addEventListener("install", (event) => {
     );
 });
 
-self.addEventListener("install", (event) => {
-    const requests = FILES.map((path) =>
-        new Request(new URL(path, SCOPE), { cache: "reload" })
-    );
+self.addEventListener("activate", (event) => {
     event.waitUntil(
-        caches.open(CACHE_NAME).then((cache) => cache.addAll(requests))
+        caches.keys().then((names) => {
+            const oldVersions = names.filter((name) =>
+                name.startsWith(CACHE_PREFIX) && name !== CACHE_NAME
+            );
+            return Promise.all(oldVersions.map((name) => caches.delete(name)));
+        })
     );
 });
 
@@ -45,7 +47,11 @@ self.addEventListener("fetch", (event) => {
     event.respondWith(
         caches.open(CACHE_NAME).then(async(cache) => {
             const savedResponse = await cache.match(request);
-            return savedResponse ? ? fetch(request);
+            // Если файл есть в кэше — отдаем его, иначе идем в сеть
+            if (savedResponse) {
+                return savedResponse;
+            }
+            return fetch(request);
         })
     );
 });
