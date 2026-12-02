@@ -1,0 +1,450 @@
+/* ============================================
+   Мастерская идей · V19 — оформление
+   ============================================ */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    font-size: 1rem;
+    line-height: 1.5;
+    margin: 0;
+    padding: 0;
+    background-color: #F1F8E9;
+    color: #1B3A24;
+    /* Это правило спасает от длинных слов, вылезающих за экран */
+    overflow-wrap: anywhere;
+}
+
+.container {
+    width: 92%;
+    max-width: 56rem;
+    margin: 0 auto;
+}
+
+.top-banner {
+    background-color: #2E7D32;
+    padding: 1rem 0;
+}
+
+.top-banner h1 {
+    margin: 0;
+    font-size: 1.3rem;
+    color: #FFFFFF;
+    border: none;
+    padding: 0;
+    font-weight: normal;
+}
+
+header {
+    padding-top: 1.5rem;
+}
+
+header p {
+    margin-top: 10px;
+    margin-bottom: 24px;
+    color: #1B3A24;
+}
+
+main.page {
+    padding: 0 0 2rem 0;
+}
+
+h2 {
+    font-size: 1.5rem;
+    margin-top: 0;
+    margin-bottom: 8px;
+    color: #2E7D32;
+}
+
+
+/* ============================================
+   ИСПРАВЛЕНИЕ ДЛЯ КАРТИНОК НА ГЛАВНОЙ
+   ============================================ */
+
+img {
+    display: block;
+    max-width: 100%;
+    /* Картинка никогда не будет шире экрана */
+    height: auto;
+    /* Пропорции сохраняются */
+    border-radius: 8px;
+    border: 2px solid #1B3A24;
+    margin: 16px 0;
+}
+
+
+/* ============================================
+   Навигационное меню
+   ============================================ */
+
+nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+nav a {
+    display: inline-block;
+    max-width: 100%;
+    padding: 8px 16px;
+    background-color: #ffffff;
+    color: #1B3A24;
+    border: 1px solid #94A3B8;
+    border-radius: 4px;
+    text-decoration: none;
+    font-weight: normal;
+    font-size: 0.95rem;
+    transition: all 0.2s ease;
+    margin: 0;
+}
+
+nav a:hover {
+    background-color: #f1f5f9;
+}
+
+a {
+    color: #2E7D32;
+    font-weight: normal;
+    text-decoration: underline;
+}
+
+a:hover {
+    text-decoration: none;
+}
+
+footer {
+    padding: 20px 0 24px 0;
+}
+
+small {
+    display: block;
+    font-size: 0.85rem;
+    color: #64748B;
+}
+
+
+/* ============================================
+   Каталог (Карточки)
+   ============================================ */
+
+.products {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-top: 20px;
+}
+
+.products>.card {
+    flex: 1 1 16rem;
+    min-width: 0;
+    margin-bottom: 0;
+}
+
+.catalog-item {
+    background-color: #ffffff;
+    border: 2px solid #2E7D32;
+    border-radius: 8px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+}
+
+.catalog-item h3 {
+    margin: 0 0 12px 0;
+    font-size: 1.2rem;
+    color: #2E7D32;
+}
+
+
+/* Для каталога мы оставляем серый фон */
+
+.img-wrapper {
+    background-color: #E2E8F0;
+    padding: 10px;
+    border-radius: 4px;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+}
+
+
+/* Сбрасываем рамку для картинок внутри каталога, если они там не нужны */
+
+.img-wrapper img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    border: none;
+    border-radius: 0;
+    margin: 0;
+}
+
+.catalog-tag {
+    margin: 0 0 10px 0;
+    padding: 8px 12px;
+    background-color: #2E7D32;
+    color: #ffffff;
+    font-weight: bold;
+    font-size: 0.95rem;
+    border-radius: 4px;
+}
+
+.catalog-desc {
+    margin: 0;
+    padding: 10px 12px;
+    background-color: #FFF8E1;
+    color: #1B3A24;
+    font-size: 0.95rem;
+    border-radius: 4px;
+    flex-grow: 1;
+}
+
+
+/* ============================================
+   Форма записи
+   ============================================ */
+
+.booking {
+    background-color: #ffffff;
+    border: 1px solid #CBD5E1;
+    border-radius: 8px;
+    padding: 24px;
+    margin-top: 20px;
+}
+
+.booking>p {
+    margin-top: 0;
+    margin-bottom: 20px;
+    color: #1B3A24;
+}
+
+.request-form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.form-field {
+    margin: 0;
+}
+
+.form-field>label {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: bold;
+    font-size: 0.95rem;
+    color: #1B3A24;
+}
+
+.request-form select,
+.request-form input[type="number"],
+.request-form input[type="text"],
+.request-form textarea {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    padding: 10px;
+    border: 1px solid #CBD5E1;
+    border-radius: 4px;
+    background-color: #ffffff;
+    color: #1B3A24;
+    font-family: inherit;
+    font-size: 1rem;
+}
+
+.request-form textarea {
+    resize: vertical;
+}
+
+.request-form input[type="range"] {
+    width: 100%;
+    margin-top: 8px;
+    accent-color: #2E7D32;
+}
+
+.range-labels {
+    font-size: 0.85rem;
+    color: #1B3A24;
+    margin-top: 4px;
+}
+
+.checkbox-field {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0;
+}
+
+.checkbox-field input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    accent-color: #2E7D32;
+    cursor: pointer;
+    margin: 0;
+}
+
+.checkbox-field label {
+    margin-bottom: 0;
+    cursor: pointer;
+    font-weight: normal;
+}
+
+.btn {
+    display: inline-block;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 4px;
+    background-color: #2E7D32;
+    color: #ffffff !important;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    text-decoration: none;
+    transition: background-color 0.2s;
+    align-self: flex-start;
+}
+
+.btn:hover {
+    background-color: #1B3A24;
+}
+
+.btn:focus-visible {
+    outline: 3px solid #D97706;
+    outline-offset: 2px;
+}
+
+.hint-text {
+    font-size: 0.85rem;
+    color: #64748B;
+    margin-top: 16px;
+}
+
+.back-link {
+    display: inline-block;
+    margin-top: 24px;
+    color: #64748B;
+    text-decoration: underline;
+}
+
+.form-message {
+    padding: 12px 14px;
+    border-radius: 4px;
+    font-weight: bold;
+    margin: 16px 0 0 0;
+}
+
+.form-message.success {
+    background-color: #C8E6C9;
+    color: #1B3A24;
+    border-left: 4px solid #2E7D32;
+}
+
+.form-message.error {
+    background-color: #FFCDD2;
+    color: #B71C1C;
+    border-left: 4px solid #B71C1C;
+}
+
+
+/* ============================================
+   Медиазапрос для мобильных телефонов (до 600px)
+   ============================================ */
+
+@media (max-width: 600px) {
+    main.page {
+        padding: 0.75rem 0;
+        /* Немного уменьшаем отступы на телефоне */
+    }
+    .products>.card {
+        flex-basis: 100%;
+        /* Карточки встают в один столбец */
+    }
+}
+
+
+/* ============================================
+   СТИЛИ ДЛЯ ДИНАМИЧЕСКИХ КАРТОЧЕК (Практика 25)
+   ============================================ */
+
+
+/* Сама карточка */
+
+#catalog-list .card {
+    border: 2px solid #C8E6C9;
+    /* Светло-зеленая рамка */
+    border-radius: 8px;
+    /* Скругленные углы */
+    padding: 15px;
+    /* Внутренний отступ */
+    background-color: #ffffff;
+    display: flex;
+    flex-direction: column;
+    /* Элементы друг под другом */
+    height: 100%;
+    /* Одинаковая высота карточек */
+}
+
+
+/* Контейнер для картинки */
+
+#catalog-list .card-img-box {
+    width: 100%;
+    height: 160px;
+    /* Жесткая высота картинки */
+    overflow: hidden;
+    /* Обрезаем лишнее */
+    border-radius: 6px;
+    margin-bottom: 15px;
+    background-color: #eaeaea;
+    /* Серый фон, если картинка не прогрузилась */
+}
+
+
+/* Сама картинка */
+
+#catalog-list .card-img-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    /* Сохраняет пропорции без искажений */
+    display: block;
+    margin: 0;
+    /* Убираем возможные старые отступы */
+    border: none;
+    /* Убираем возможные старые рамки */
+}
+
+
+/* Заголовок внутри карточки */
+
+#catalog-list .card h2 {
+    margin-top: 0;
+    margin-bottom: 10px;
+    font-size: 1.2rem;
+    color: #2E7D32;
+}
+
+
+/* Характеристики */
+
+#catalog-list .card-specs {
+    font-weight: bold;
+    color: #2E7D32;
+    margin-bottom: 10px;
+    font-size: 0.95rem;
+}
+
+
+/* Описание */
+
+#catalog-list .card-desc {
+    margin: 0;
+    flex-grow: 1;
+    /* Занимает оставшееся место, выравнивая карточки */
+    font-size: 0.95rem;
+}

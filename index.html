@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Мастерская идей · V19</title>
+
+    <!-- ДЛЯ PWA -->
+    <link rel="manifest" href="manifest.webmanifest">
+    <meta name="theme-color" content="#2E7D32">
+
+    <link rel="stylesheet" href="style.css">
+    <script src="catalog.js" defer></script>
+</head>
+
+<body>
+
+    <div class="top-bar">
+        <div class="logo">Мастерская идей · V19</div>
+        <div class="theme-controls">
+            <button id="btn-font-dec" title="Мелкий шрифт">A-</button>
+            <button id="btn-font-inc" title="Крупный шрифт">A+</button>
+            <button id="btn-theme" title="Сменить тему">🌙</button>
+        </div>
+    </div>
+
+    <div class="main-layout">
+        <main class="page" id="intro">
+
+            <h1>Мастерская идей · V19</h1>
+            <p>Маленькие проекты с видимым результатом.</p>
+
+            <!-- Блок практики 23 -->
+            <div style="background-color: var(--bg-page); border: 1px dashed var(--border-color); padding: 1.5rem; border-radius: 8px; margin-bottom: 2rem;">
+                <p id="status" style="font-weight: bold; color: var(--link-color); margin-bottom: 1rem; font-size: 1.1rem;"></p>
+                <button id="show-names" type="button" class="btn">Показать названия</button>
+                <ul id="names" style="margin-top: 1rem; padding-left: 1.5rem; color: var(--text-main);"></ul>
+            </div>
+
+            <h2 id="main-title">Сделайте вещь своими руками</h2>
+
+            <div class="card">
+                <h3>Что вас ждет?</h3>
+                <p>Три предложения для выбора. Мы научим вас делать красивые вещи из простых материалов: бумаги, дерева и ткани. Все материалы предоставляются.</p>
+            </div>
+
+            <h2 id="rules">Правила записи</h2>
+            <div class="card">
+                <ul>
+                    <li>Запись открыта за неделю до занятия.</li>
+                    <li>Оплата на месте или по ссылке.</li>
+                    <li>Отменить запись можно за 24 часа.</li>
+                </ul>
+            </div>
+
+            <p>
+                <a href="catalog.html" class="btn">Открыть каталог мастер-классов</a>
+            </p>
+
+        </main>
+    </div>
+
+    <footer>Учебный прототип · Вариант 19</footer>
+
+</body>
+
+</html>
