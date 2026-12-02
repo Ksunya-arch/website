@@ -1,26 +1,27 @@
 // ============================================
-// 1. Данные
+// 1. Данные (ИЗМЕНЕНО ДЛЯ ЭКЗАМЕНА)
 // ============================================
-const catalog = [{
-        position: 1,
-        name: "Открытка",
-        specs: "Бумага · 60 минут",
-        description: "Собственная композиция и поздравление",
-        image: "images/item1.png"
+const catalogData = [
+    { 
+        position: 1, 
+        name: "Настольная игра «Мастер»", // Измененное название
+        specs: "Картон · 90 минут", 
+        description: "Стратегическая игра для компании", 
+        image: "images/item1.png" 
     },
-    {
-        position: 2,
-        name: "Роспись значка",
-        specs: "Дерево · 90 минут",
-        description: "Небольшой рисунок и сочетание цветов",
-        image: "images/item2.png"
+    { 
+        position: 2, 
+        name: "Роспись значка", 
+        specs: "Дерево · 90 минут", 
+        description: "Небольшой рисунок и сочетание цветов", 
+        image: "images/item2.png" 
     },
-    {
-        position: 3,
-        name: "Шопер",
-        specs: "Ткань · 120 минут",
-        description: "Узор для практичной сумки",
-        image: "images/item3.png"
+    { 
+        position: 3, 
+        name: "Шопер", 
+        specs: "Ткань · 120 минут", 
+        description: "Узор для практичной сумки", 
+        image: "images/item3.png" 
     }
 ];
 
@@ -40,6 +41,7 @@ const catalogList = document.querySelector("#catalog-list");
 const statusText = document.querySelector("#status");
 
 function renderCatalog(items) {
+    if (!catalogList) return;
     catalogList.replaceChildren();
 
     for (const item of items) {
@@ -48,7 +50,7 @@ function renderCatalog(items) {
 
         if (item.image) {
             const imgBox = document.createElement("div");
-            imgBox.className = "card-img-box"; // Добавили класс для CSS
+            imgBox.className = "card-img-box"; 
 
             const img = document.createElement("img");
             img.src = item.image;
@@ -62,31 +64,35 @@ function renderCatalog(items) {
         title.textContent = item.name;
 
         const specs = document.createElement("p");
-        specs.className = "card-specs"; // Добавили класс для CSS
+        specs.className = "card-specs";
         specs.textContent = item.specs;
 
         const description = document.createElement("p");
-        description.className = "card-desc"; // Добавили класс для CSS
+        description.className = "card-desc";
         description.textContent = item.description;
 
         card.append(title, specs, description);
         catalogList.append(card);
     }
 
-    if (items.length === 0) {
-        statusText.textContent = "Ничего не найдено";
-    } else {
-        statusText.textContent = "Показано: " + items.length + " из " + catalog.length;
+    if (statusText) {
+        if (items.length === 0) {
+            statusText.textContent = "Ничего не найдено";
+        } else {
+            statusText.textContent = "Показано: " + items.length + " из " + catalogData.length;
+        }
     }
 }
 
-renderCatalog(catalog);
+renderCatalog(catalogData);
 
 // ============================================
 // 4. Логика поиска
 // ============================================
 const searchInput = document.querySelector("#search");
-searchInput.addEventListener("input", function() {
-    const found = filterByText(catalog, searchInput.value);
-    renderCatalog(found); // Здесь ошибка исправлена! Передаем found, а не card
-});
+if (searchInput) {
+    searchInput.addEventListener("input", function() {
+        const found = filterByText(catalogData, searchInput.value);
+        renderCatalog(found);
+    });
+}
