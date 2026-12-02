@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Форма записи — Мастерская идей · V19</title>
+    <link rel="manifest" href="manifest.webmanifest">
+    <meta name="theme-color" content="#2E7D32">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="top-banner">
+        <div class="container">
+            <h1>Мастерская идей · V19</h1>
+        </div>
+    </div>
+    <header>
+        <div class="container">
+            <nav>
+                <a href="index.html">Главная</a>
+                <a href="catalog.html">Каталог</a>
+            </nav>
+        </div>
+    </header>
+    <main class="page container">
+        <h2>Запись на мастер-класс</h2>
+        <p>Заполните данные, выберите направление и укажите количество человек.</p>
+        <form method="get">
+            <div style="margin-bottom: 15px;">
+                <label for="name">Ваше имя:</label><br>
+                <input type="text" id="name" name="name" required placeholder="Иван" style="padding: 8px; margin-top: 5px; width: 100%; max-width: 300px;">
+            </div>
+            <div style="margin-bottom: 15px;">
+                <label for="phone">Номер телефона:</label><br>
+                <input type="tel" id="phone" name="phone" required placeholder="+7 900 000-00-00" style="padding: 8px; margin-top: 5px; width: 100%; max-width: 300px;">
+            </div>
+            <div style="margin-bottom: 15px;">
+                <label for="item">Выберите мастер-класс:</label><br>
+                <select id="item" name="item" required style="padding: 8px; margin-top: 5px; width: 100%; max-width: 300px;">
+                    <option value="">— выберите —</option>
+                    <option value="item1">Открытка (Бумага · 60 минут)</option>
+                    <option value="item2">Роспись значка (Дерево · 90 минут)</option>
+                    <option value="item3">Шопер (Ткань · 120 минут)</option>
+                </select>
+            </div>
+            <div style="margin-bottom: 15px;">
+                <label for="quantity">Количество человек:</label><br>
+                <input type="number" id="quantity" name="quantity" required min="1" step="1" placeholder="Например, 2" style="padding: 8px; margin-top: 5px; width: 100%; max-width: 300px;">
+            </div>
+            <button type="submit" class="btn">Отправить заявку</button>
+            <p id="result" role="status" aria-live="polite" style="margin-top: 15px; font-weight: bold; white-space: pre-line;"></p>
+        </form>
+    </main>
+    <footer>
+        <div class="container"><small>Учебный прототип · Вариант 19</small></div>
+    </footer>
+    <script src="form.js" defer></script>
+</body>
+
+</html>
