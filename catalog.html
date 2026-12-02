@@ -5,22 +5,17 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Каталог — Мастерская идей · V19</title>
-
-    <!-- ДЛЯ PWA -->
     <link rel="manifest" href="manifest.webmanifest">
     <meta name="theme-color" content="#2E7D32">
-
     <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
-
     <div class="top-banner">
         <div class="container">
             <h1>Мастерская идей · V19</h1>
         </div>
     </div>
-
     <header>
         <div class="container">
             <nav>
@@ -29,28 +24,28 @@
             </nav>
         </div>
     </header>
-
     <main class="page container">
         <h2>Наши мастер-классы</h2>
         <p>Выберите одну из трёх позиций</p>
-
         <p>
             <label for="search">Поиск по названию</label>
             <input id="search" type="search" placeholder="Введите часть названия" style="padding: 8px; margin-top: 5px; width: 100%; max-width: 300px;">
         </p>
-
         <div id="catalog-list" class="products"></div>
-
         <p id="status" role="status" style="font-weight: bold; margin-top: 15px; color: #2E7D32;"></p>
-
     </main>
-
     <footer>
-        <div class="container">
-            <small>Учебный прототип · Вариант 19</small>
-        </div>
+        <div class="container"><small>Учебный прототип · Вариант 19</small></div>
     </footer>
 
+    <!-- ПОДКЛЮЧЕНИЕ SERVICE WORKER -->
+    <script>
+        if ("serviceWorker" in navigator) {
+            navigator.serviceWorker.register("./sw.js").catch((error) => {
+                console.error("Не удалось зарегистрировать service worker:", error);
+            });
+        }
+    </script>
     <script src="catalog-page.js" defer></script>
 </body>
 
