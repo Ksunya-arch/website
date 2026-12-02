@@ -29,14 +29,12 @@ self.addEventListener("install", (event) => {
     );
 });
 
-self.addEventListener("activate", (event) => {
+self.addEventListener("install", (event) => {
+    const requests = FILES.map((path) =>
+        new Request(new URL(path, SCOPE), { cache: "reload" })
+    );
     event.waitUntil(
-        caches.keys().then((names) => {
-            const oldVersions = names.filter((name) =>
-                name.startsWith(CACHE_PREFIX) && name !== CACHE_NAME
-            );
-            return Promise.all(oldVersions.map((name) => caches.delete(name)));
-        })
+        caches.open(CACHE_NAME).then((cache) => cache.addAll(requests))
     );
 });
 
